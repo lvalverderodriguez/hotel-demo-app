@@ -11,5 +11,11 @@ permissions:
   scm-token-org: read
 
 jobs:
-  hotel-demo:
-    uses: lvalverderodriguez/hotel-demo/.cloudbees/workflows/my-workflow.yaml
+  scan:
+    steps:
+      - name: check out source code
+        uses: cloudbees-io/checkout@v2
+        with:
+          repository: https://github.com/lvalverderodriguez/hotel-demo
+      - uses: cloudbees-io/gitleaks-plugin@v1
+        name: Scan with Gitleaks
